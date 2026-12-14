@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "appakademik (Android / Default)",
+            "request": "launch",
+            "type": "dart",
+            "args": ["--no-pub"]
+        },
+        {
+            "name": "appakademik (Chrome Browser)",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "chrome",
+            "args": ["--no-pub"]
+        }
+    ]
+}
