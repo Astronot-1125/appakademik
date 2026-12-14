@@ -2,7 +2,7 @@
 
 - **Nama**: Muhammad Azka Arota Faslah
 - **NPM**: 2410010513
-- **Kelas**: 5C
+- **Kelas**: 5C Reguler Pagi
 - **Mata Kuliah**: Praktikum Pemrograman Mobile dengan Flutter & Web API Laravel
 
 ## Cakupan Materi (Pertemuan 1 - 3)
