@@ -9,17 +9,27 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFFFFFFF),
       appBar: AppBar(
-        title: const Text('Home'),
-        backgroundColor: Colors.blueAccent,
+        backgroundColor: const Color(0xFF1D4ED8),
+        foregroundColor: Colors.white,
+        iconTheme: const IconThemeData(color: Colors.white),
+        title: const Text(
+          'Home',
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
       ),
       drawer: Drawer(
+        backgroundColor: const Color(0xFFFFFFFF),
         child: ListView(
           padding: EdgeInsets.zero,
           children: <Widget>[
             DrawerHeader(
               decoration: const BoxDecoration(
-                color: Colors.blue,
+                color: Color(0xFF1E40AF),
               ),
               child: Column(
                 children: [
@@ -28,6 +38,7 @@ class HomeScreen extends StatelessWidget {
                     fit: BoxFit.fill,
                     width: 100,
                     height: 90,
+                    semanticLabel: 'Logo UNISKA',
                     errorBuilder: (context, error, stackTrace) => const Icon(
                       Icons.school,
                       size: 80,
@@ -40,15 +51,27 @@ class HomeScreen extends StatelessWidget {
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.emoji_people_rounded),
-              title: const Text('Mahasiswa'),
+              minTileHeight: 48,
+              leading: const Icon(
+                Icons.emoji_people_rounded,
+                color: Color(0xFF1C1B1F),
+              ),
+              title: const Text(
+                'Mahasiswa',
+                style: TextStyle(
+                  color: Color(0xFF1C1B1F),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
               onTap: () {
+                Navigator.pop(context);
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => MahasiswaView()),
@@ -56,9 +79,20 @@ class HomeScreen extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.verified_user_sharp),
-              title: const Text('Mata Kuliah'),
+              minTileHeight: 48,
+              leading: const Icon(
+                Icons.verified_user_sharp,
+                color: Color(0xFF1C1B1F),
+              ),
+              title: const Text(
+                'Mata Kuliah',
+                style: TextStyle(
+                  color: Color(0xFF1C1B1F),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
               onTap: () {
+                Navigator.pop(context);
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -68,9 +102,20 @@ class HomeScreen extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.schedule),
-              title: const Text('Jadwal Kuliah'),
+              minTileHeight: 48,
+              leading: const Icon(
+                Icons.schedule,
+                color: Color(0xFF1C1B1F),
+              ),
+              title: const Text(
+                'Jadwal Kuliah',
+                style: TextStyle(
+                  color: Color(0xFF1C1B1F),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
               onTap: () {
+                Navigator.pop(context);
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => const JadwalPage()),
@@ -81,10 +126,16 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       body: const Center(
-        child: Text(
-          'PRAKTIKUM MOBILE SEMESTER 7/8',
-          style: TextStyle(
-            fontSize: 20,
+        child: Padding(
+          padding: EdgeInsets.all(24.0),
+          child: Text(
+            'PRAKTIKUM MOBILE SEMESTER 7/8',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Color(0xFF1C1B1F),
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ),
