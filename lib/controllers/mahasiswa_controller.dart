@@ -8,7 +8,13 @@ import '../models/mahasiswa.dart';
 class MahasiswaController extends GetxController {
   var mahasiswaList = <Mahasiswa>[].obs;
   var isLoading = false.obs;
+  var errorMessage = ''.obs;
+  var isDarkGlow = true.obs;
   String? _resolvedUrl;
+
+  void toggleTheme() {
+    isDarkGlow.value = !isDarkGlow.value;
+  }
 
   List<String> get _candidateUrls {
     if (!kIsWeb && Platform.isAndroid) {
@@ -47,6 +53,7 @@ class MahasiswaController extends GetxController {
   Future<void> tangkapDataMahasiswa() async {
     try {
       isLoading.value = true;
+      errorMessage.value = '';
       http.Response? response;
 
       for (final url in _candidateUrls) {
@@ -67,11 +74,10 @@ class MahasiswaController extends GetxController {
         mahasiswaList.value =
             data.map((item) => Mahasiswa.fromJson(item)).toList();
       } else {
-        throw Exception('Gagal Ambil Data mahasiswa');
+        errorMessage.value = 'Gagal memuat data mahasiswa dari server API.';
       }
     } catch (e) {
-      // ignore: avoid_print
-      print('Error tangkapDataMahasiswa: $e');
+      errorMessage.value = 'Tidak dapat terhubung ke server API.';
     } finally {
       isLoading.value = false;
     }
@@ -128,7 +134,6 @@ class MahasiswaController extends GetxController {
     }
   }
 
-  // Alias sesuai penamaan fungsi pada modul Pertemuan 1 & Pertemuan 2
   Future<void> simpanMahasiswa(Mahasiswa mahasiswa) async {
     await addMahasiswa(mahasiswa);
   }
